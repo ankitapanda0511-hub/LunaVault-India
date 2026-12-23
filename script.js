@@ -88,6 +88,7 @@ function generateSprint() {
 window.onload = function() {
   const saved = localStorage.getItem("lunavault_scratchpad");
   if (saved) document.getElementById("scratchpad").value = saved;
+  loadSubjectNotes();
 };
 function savePad() {
   localStorage.setItem("lunavault_scratchpad", document.getElementById("scratchpad").value);
@@ -161,8 +162,13 @@ function loadSubjectNotes() {
   const cls = document.getElementById("note-class").value;
   const sub = document.getElementById("note-subject").value;
   const box = document.getElementById("notes-output");
-  const sqpLink = cls === "12" ? "https://cbseacademic.nic.in" : "https://cbseacademic.nic.in";
-  const qbLink = cls === "12" ? "https://cbseacademic.nic.in" : "https://cbseacademic.nic.in";
+
+  const cbseBase = "https://" + "cbseacademic.nic.in";
+  const sqpUrl = cbseBase + (cls === "12" ? "/SQP_CLASSXII_2024-25.html" : "/SQP_CLASSX_2024-25.html");
+  const qbUrl = cbseBase + (cls === "12" ? "/qbclass12.html" : "/qbclass10.html");
+  const ncertUrl = "https://" + "epathshala.nic.in";
+  const dikshaUrl = "https://" + "diksha.gov.in";
+  const ntaUrl = "https://" + "www.nta.ac.in/Downloads";
 
   const tips = {
     physics: cls === "12" ? "Electrostatics, Current Electricity, Optics & Modern Physics carry ~55% weightage." : "Light, Electricity & Magnetic Effects carry highest numerical weightage.",
@@ -174,13 +180,15 @@ function loadSubjectNotes() {
     english: "Memorize exact Notice/Letter/Article formats and quote chapter themes directly."
   };
 
-  box.innerHTML = "<strong>Class " + cls + " - " + sub.toUpperCase() + " Official Vault:</strong><br>" +
-    "• <strong>Free CBSE Sample Papers (SQPs) & Marking Scheme:</strong> <a href='" + sqpLink + "' target='_blank'>Download Class " + cls + " SQPs</a><br>" +
-    "• <strong>Official CBSE Competency Question Bank:</strong> <a href='" + qbLink + "' target='_blank'>Open Class " + cls + " Question Bank</a><br>" +
-    "• <strong>Free NCERT Textbooks & Exemplars:</strong> <a href='https://epathshala.nic.in' target='_blank'>NCERT ePathshala</a> | <a href='https://diksha.gov.in' target='_blank'>DIKSHA Quizzes</a><br>" +
-    "• <strong>NTA JEE/NEET/CUET Past Papers:</strong> <a href='https://nta.ac.in' target='_blank'>NTA Official PYQ Archive</a><br>" +
+  box.innerHTML =
+    "<strong>Class " + cls + " — " + sub.toUpperCase() + " Official Vault:</strong><br>" +
+    "• <strong>Free CBSE Sample Papers (SQPs) & Marking Scheme:</strong> <a href='" + sqpUrl + "' target='_blank'>Download Class " + cls + " SQPs ↗</a><br>" +
+    "• <strong>Official CBSE Competency Question Bank:</strong> <a href='" + qbUrl + "' target='_blank'>Open Class " + cls + " Question Bank ↗</a><br>" +
+    "• <strong>Free NCERT Textbooks & Exemplars:</strong> <a href='" + ncertUrl + "' target='_blank'>NCERT ePathshala ↗</a> | <a href='" + dikshaUrl + "' target='_blank'>DIKSHA Quizzes ↗</a><br>" +
+    "• <strong>NTA JEE/NEET/CUET Past Papers:</strong> <a href='" + ntaUrl + "' target='_blank'>NTA Official Archive ↗</a><br>" +
     "• <strong>80/20 Exam Tip:</strong> " + tips[sub];
 }
+
 
 function filterCareers() {
   const sel = document.getElementById("stream-filter").value;
