@@ -228,16 +228,16 @@ function shareVault() {
 }
 const TRACK_URL = "https://api." + "counterapi.dev/v1/lunavault-india-os/tools-used";
 
-
 fetch(TRACK_URL)
   .then(function(r) { return r.json(); })
   .then(function(d) {
     var el = document.getElementById("usage-count");
-    if (el) el.innerText = d.count || 1;
+    var num = d.count || d.value || 1;
+    if (el) el.innerText = num;
   })
   .catch(function() {
     var el = document.getElementById("usage-count");
-    if (el) el.innerText = "10+";
+    if (el) el.innerText = "1";
   });
 
 function logToolUse() {
@@ -245,11 +245,7 @@ function logToolUse() {
     .then(function(r) { return r.json(); })
     .then(function(d) {
       var el = document.getElementById("usage-count");
-      if (el) el.innerText = d.count;
+      var num = d.count || d.value;
+      if (el && num) el.innerText = num;
     });
-}
-
-var btns = document.querySelectorAll("button.btn, #note-class, #note-subject");
-for (var i = 0; i < btns.length; i++) {
-  btns[i].addEventListener(btns[i].tagName === "SELECT" ? "change" : "click", logToolUse);
 }
