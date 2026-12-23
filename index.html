@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LunaVault India — Class 10–12 Student Survival OS</title>
+  <style>
+    :root { --bg:#090d16; --surface:#131b2e; --surface-2:#1e293b; --border:#2d3b55; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --accent-btn:#0284c7; --green:#10b981; --purple:#a855f7; --amber:#f59e0b; }
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.6; }
+    header { background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 80%); padding: 30px 16px 22px; text-align: center; border-bottom: 1px solid var(--border); }
+    header h1 { margin: 0; font-size: 28px; }
+    header p { margin: 8px auto 14px; color: var(--muted); max-width: 560px; font-size: 14px; }
+    .search-wrap { max-width: 540px; margin: 0 auto; }
+    .search-wrap input { width: 100%; padding: 11px 15px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: white; font-size: 14px; }
+    .tab-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; background: #090d16; padding: 12px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
+    .tab-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 8px 13px; font-size: 13px; font-weight: 600; border-radius: 8px; cursor: pointer; }
+    .tab-btn.active { background: var(--accent-btn); color: white; border-color: var(--accent); }
+    main { max-width: 780px; margin: 24px auto; padding: 0 16px; }
+    .card { background: var(--surface); padding: 20px; margin-bottom: 18px; border-radius: 14px; border: 1px solid var(--border); }
+    .card h2 { margin-top: 0; font-size: 18px; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; background: rgba(56,189,248,0.15); color: var(--accent); }
+    .badge.green { background: rgba(16,185,129,0.15); color: var(--green); }
+    .badge.purple { background: rgba(168,85,247,0.15); color: var(--purple); }
+    .badge.amber { background: rgba(245,158,11,0.15); color: var(--amber); }
+    .grid-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px; margin: 12px 0; }
+    input, select, textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: white; font-size: 14px; font-family: inherit; }
+    button.btn { background: var(--accent-btn); color: white; border: none; padding: 10px 15px; font-size: 13.5px; font-weight: 600; border-radius: 8px; cursor: pointer; margin: 4px 4px 0 0; }
+    button.btn.sec { background: var(--surface-2); border: 1px solid var(--border); }
+    button.btn.green { background: #059669; }
+    .result-box { margin-top: 12px; padding: 12px; background: var(--bg); border-left: 4px solid var(--green); border-radius: 8px; font-size: 14px; display: none; }
+    .timer-display { font-size: 44px; font-weight: 800; margin: 8px 0; color: var(--accent); }
+    .cheat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+    .cheat-title { font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    ul { padding-left: 18px; margin: 8px 0 0; color: #cbd5e1; font-size: 14px; }
+    li { margin-bottom: 7px; }
+    a { color: var(--accent); font-weight: 600; }
+    .career-item { padding: 12px; background: var(--bg); border-radius: 10px; margin-top: 10px; border: 1px solid var(--border); }
+    .career-item h3 { margin: 0 0 4px; font-size: 15px; color: var(--accent); }
+    .career-item p { margin: 0; font-size: 13.5px; color: #cbd5e1; }
+    footer { text-align: center; padding: 24px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>LunaVault India</h1>
+    <p>The Zero-BS Class 10–12 Student Operating System. Calculators, Notes, Question Banks, Careers & Survival Tools.</p>
+    <div class="search-wrap"><input type="text" id="global-search" onkeyup="globalSearch()" placeholder="Search anything (Physics, Best of 5, attendance, CUET, CS50, scam)..."></div>
+  </header>
+
+  <nav class="tab-bar">
+    <button id="btn-focus" class="tab-btn active" onclick="switchTab('focus')">⏱️ Focus & Cheat Sheets</button>
+    <button id="btn-calc" class="tab-btn" onclick="switchTab('calc')">📊 Exam Calculators</button>
+    <button id="btn-career" class="tab-btn" onclick="switchTab('career')">📚 Notes, PYQs & Careers</button>
+    <button id="btn-skills" class="tab-btn" onclick="switchTab('skills')">🚀 Free Skills & Grants</button>
+    <button id="btn-adulting" class="tab-btn" onclick="switchTab('adulting')">🛡️ Adulting & Share</button>
+  </nav>
+
+  <main>
+    <div id="tab-focus" class="tab-section">
+      <div class="card searchable" style="text-align:center;">
+        <span class="badge">DEEP WORK WORKSPACE</span>
+        <h2>1. Pomodoro Timer + Live Brown Noise Synth</h2>
+        <div id="timer-display" class="timer-display">25:00</div>
+        <button class="btn" onclick="startTimer()">Start</button>
+        <button class="btn sec" onclick="pauseTimer()">Pause</button>
+        <button class="btn sec" onclick="resetTimer(25)">25m</button>
+        <button class="btn sec" onclick="resetTimer(50)">50m</button>
+        <button id="noise-btn" class="btn green" onclick="toggleNoise()">🎧 Brown Noise: OFF</button>
+      </div>
+
+      <div class="card searchable">
+        <span class="badge green">BEAT PROCRASTINATION</span>
+        <h2>2. 60-Minute Study Sprint Generator</h2>
+        <div class="grid-inputs">
+          <select id="sprint-mood"><option value="panicking">Mood: Panicking / Overwhelmed</option><option value="lazy">Mood: Zero Motivation / Lazy</option></select>
+          <select id="sprint-sub"><option value="numerical">Subject: Math / Physics / Accounts</option><option value="theory">Subject: Bio / Chem / SST / Humanities</option></select>
+        </div>
+        <button class="btn" onclick="generateSprint()">Build My 60-Min Sprint</button>
+        <div id="sprint-result" class="result-box"></div>
+      </div>
+
+      <div class="card searchable">
+        <span class="badge purple">QUICK-REVISION SHEETS</span>
+        <h2>3. Last-Minute Formula & Ratio Cheat Sheets</h2>
+        <div class="cheat-box"><div class="cheat-title">⚡ Physics Constants</div><ul><li><strong>h:</strong> 6.626×10⁻³⁴ J·s | <strong>c:</strong> 3×10⁸ m/s | <strong>1/4πε₀:</strong> 9×10⁹ N·m²/C² | <strong>Nₐ:</strong> 6.022×10²³</li></ul></div>
+        <div class="cheat-box"><div class="cheat-title">🧪 Organic Named Reactions</div><ul><li><strong>Aldol:</strong> α-H aldehyde/ketone + dil. NaOH → β-hydroxy carbonyl.</li><li><strong>Cannizzaro:</strong> No α-H aldehyde + conc. KOH → Alcohol + Salt.</li><li><strong>Reimer-Tiemann:</strong> Phenol + CHCl₃ + NaOH → Salicylaldehyde.</li></ul></div>
+        <div class="cheat-box"><div class="cheat-title">📐 Calculus & 📈 Ratios</div><ul><li><strong>d/dx(tan⁻¹x):</strong> 1/(1+x²) | <strong>∫dx/(x²+a²):</strong> (1/a)tan⁻¹(x/a)+C</li><li><strong>Current Ratio:</strong> CA / CL (2:1) | <strong>Quick Ratio:</strong> Liquid Assets / CL (1:1)</li></ul></div>
+      </div>
+
+      <div class="card searchable">
+        <span class="badge amber">AUTO-SAVING SCRATCHPAD</span>
+        <h2>4. Personal Formula Notepad (Saves Offline)</h2>
+        <textarea id="scratchpad" rows="3" onkeyup="savePad()" placeholder="Type formulas or today's top 3 tasks—auto-saves in browser..."></textarea>
+      </div>
+    </div>
+        <div id="tab-calc" class="tab-section" style="display:none;">
+      <div class="card searchable">
+        <span class="badge green">BOARD RESULTS MATH</span>
+        <h2>1. CBSE / ICSE Best-of-5 Percentage Calculator</h2>
+        <div class="grid-inputs">
+          <input type="number" class="mark-in" placeholder="Sub 1 (Eng)" max="100" min="0">
+          <input type="number" class="mark-in" placeholder="Sub 2" max="100" min="0">
+          <input type="number" class="mark-in" placeholder="Sub 3" max="100" min="0">
+          <input type="number" class="mark-in" placeholder="Sub 4" max="100" min="0">
+          <input type="number" class="mark-in" placeholder="Sub 5" max="100" min="0">
+          <input type="number" class="mark-in" placeholder="Sub 6 (Opt)" max="100" min="0">
+        </div>
+        <button class="btn" onclick="calcBestOfFive()">Calculate Best-of-5 %</button>
+        <div id="perc-result" class="result-box"></div>
+      </div>
+
+      <div class="card searchable">
+        <span class="badge">TARGET SCORE PLANNER</span>
+        <h2>2. "How Much Do I Need in Finals?" (Out of 80)</h2>
+        <div class="grid-inputs">
+          <input type="number" id="internal-marks" placeholder="Internal Marks (out of 20)" max="20" min="0">
+          <input type="number" id="target-percent" placeholder="Target Overall % (e.g., 85)" max="100" min="33">
+        </div>
+        <button class="btn" onclick="calcTargetMarks()">Calculate Required Theory Marks</button>
+        <div id="target-result" class="result-box"></div>
+      </div>
+
+      <div class="card searchable">
+        <span class="badge amber">ATTENDANCE SURVIVAL</span>
+        <h2>3. 75% Attendance Buffer Calculator</h2>
+        <div class="grid-inputs">
+          <input type="number" id="att-held" placeholder="Total Classes Held (e.g., 120)" min="1">
+          <input type="number" id="att-attended" placeholder="Classes Attended (e.g., 96)" min="0">
+        </div>
+        <button class="btn" onclick="calcAttendance()">Check Safe Bunks / Classes Needed</button>
+        <div id="att-result" class="result-box"></div>
+      </div>
+
+      <div class="card searchable">
+        <span class="badge purple">SYLLABUS & EXAM HALL PACING</span>
+        <h2>4. Syllabus Triage & 3-Hour Exam Time Splitter</h2>
+        <div class="grid-inputs">
+          <input type="number" id="chapters-left" placeholder="Chapters left (e.g., 20)" min="1">
+          <input type="number" id="days-left" placeholder="Days left (e.g., 15)" min="1">
+        </div>
+        <button class="btn" onclick="calcTriage()">Calculate Daily Chapters</button>
+        <button class="btn sec" onclick="showTimeSplit()">Show 3-Hour (80M) Time Split</button>
+        <div id="triage-result" class="result-box"></div>
+      </div>
+    </div>
+
+    <div id="tab-career" class="tab-section" style="display:none;">
+      <div class="card searchable">
+        <span class="badge green">CHAPTER NOTES & QUESTION BANKS</span>
+        <h2>1. Subject-Wise Notes, NCERT & Question Bank Finder</h2>
+        <div class="grid-inputs">
+          <select id="note-class" onchange="loadSubjectNotes()">
+            <option value="12">Class 12</option>
+            <option value="10">Class 10</option>
+          </select>
+          <select id="note-subject" onchange="loadSubjectNotes()">
+            <option value="physics">Physics (PCM/PCB)</option>
+            <option value="chemistry">Chemistry (PCM/PCB)</option>
+            <option value="maths">Mathematics</option>
+            <option value="biology">Biology</option>
+            <option value="commerce">Accountancy / Economics / BST</option>
+            <option value="humanities">History / Pol Sci / Geography</option>
+            <option value="english">English Core / Literature</option>
+          </select>
+        </div>
+        <div id="notes-output" class="result-box" style="display:block; border-left-color: var(--accent);">
+          <strong>Class 12 — PHYSICS Resource Pack:</strong><br>
+          • <strong>Official CBSE Question Bank:</strong> <a href="https://cbseacademic.nic.in" target="_blank">CBSE Academic Portal</a><br>
+          • <strong>Free NCERT Textbooks & Exemplars:</strong> <a href="https://epathshala.nic.in" target="_blank">NCERT ePathshala</a> | <a href="https://diksha.gov.in" target="_blank">DIKSHA Quizzes</a><br>
+          • <strong>NTA JEE/NEET/CUET Past Papers:</strong> <a href="https://nta.ac.in" target="_blank">NTA Official PYQ Archive</a><br>
+          • <strong>80/20 Exam Tip:</strong> Electrostatics, Current Electricity, Optics & Modern Physics carry ~55% weightage.
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <span class="badge purple">FILTER BY STREAM</span>
+        <h2>2. High-ROI Careers & Entrance Exams Schools Hide</h2>
+        <select id="stream-filter" onchange="filterCareers()">
+          <option value="all">Show All Streams (PCM / PCB / Commerce / Arts)</option>
+          <option value="pcm">PCM (Physics, Chemistry, Math)</option>
+          <option value="pcb">PCB (Physics, Chemistry, Biology)</option>
+          <option value="commerce">Commerce / Math</option>
+          <option value="arts">Arts / Humanities / Any Stream</option>
+        </select>
+
+        <div class="career-item" data-stream="pcm pcb">
+          <h3>IAT (IISER Aptitude Test) & NEST — Pure Science & Research</h3>
+          <p><strong>Stream:</strong> PCM or PCB | Enter India's premier IISERs and NISER with monthly scholarships—less crowded than JEE/NEET.</p>
+        </div>
+        <div class="career-item" data-stream="pcm pcb commerce arts">
+          <h3>CUET-UG — Top Central Universities (DU, BHU, JNU)</h3>
+          <p><strong>Stream:</strong> Any Stream | Gateway to top Economics, CS, Psychology, and Commerce degrees via Class 12 NCERT syllabus.</p>
+        </div>
+        <div class="career-item" data-stream="pcm arts commerce">
+          <h3>UCEED & NID — Product Design, UI/UX & Tech Creativity</h3>
+          <p><strong>Stream:</strong> Any Stream | High-paying tech product design degrees at IIT Bombay, IIT Guwahati, and NID.</p>
+        </div>
+        <div class="career-item" data-stream="commerce arts pcm">
+          <h3>IPM (IIM Indore / IIM Rohtak) — 5-Year Integrated MBA</h3>
+          <p><strong>Stream:</strong> Any Stream | Enter an IIM right after Class 12 via Aptitude + Interview.</p>
+        </div>
+        <div class="career-item" data-stream="arts commerce pcm pcb">
+          <h3>CLAT — National Law Universities (Corporate & Tech Law)</h3>
+          <p><strong>Stream:</strong> Any Stream | Pure reading comprehension, logic, and current affairs—zero rote memorization.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-skills" class="tab-section" style="display:none;">
+      <div class="card searchable">
+        <span class="badge purple">LEARN & BUILD FOR ₹0</span>
+        <h2>1. Zero-Cost Coding, AI & Pro Tools for High Schoolers</h2>
+        <ul>
+          <li><strong><a href="https://harvard.edu" target="_blank">Harvard CS50x (Free Certificate)</a>:</strong> World-class free CS course teaching Python, C, SQL & web dev from zero.</li>
+          <li><strong><a href="https://freecodecamp.org" target="_blank">freeCodeCamp</a>:</strong> Browser-based coding certifications in web design and JavaScript.</li>
+          <li><strong><a href="https://github.com" target="_blank">GitHub Student Developer Pack</a>:</strong> Use your school ID card in Class 10–12 to unlock free domains & pro developer tools.</li>
+        </ul>
+      </div>
+
+      <div class="card searchable">
+        <span class="badge green">INTROVERT-FRIENDLY COMPETITIONS</span>
+        <h2>2. Remote Olympiads & Hackathons (No Public Speaking)</h2>
+        <ul>
+          <li><strong>INOI / ZIO (Indian Computing Olympiad):</strong> Pure algorithmic problem-solving from your desk—leads to IOI.</li>
+          <li><strong><a href="https://devpost.com" target="_blank">Devpost Global Online Hackathons</a>:</strong> Free weekend coding competitions where solo builders ship real apps and win prizes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="tab-adulting" class="tab-section" style="display:none;">
+      <div class="card searchable">
+        <span class="badge amber">INTERACTIVE SCAM CHECKER</span>
+        <h2>1. Student Money, UPI & Fake Internship Red-Flag Detector</h2>
+        <select id="scam-type" onchange="checkScam()">
+          <option value="intern">"Pay ₹499 registration/certificate fee for an internship"</option>
+          <option value="telegram">"Telegram part-time job paying ₹500 per Google/YouTube like"</option>
+          <option value="upi">"Scan this QR code or enter UPI PIN to receive prize/refund"</option>
+          <option value="bank">"How to legally open a student bank account under 18 in India"</option>
+        </select>
+        <div id="scam-result" class="result-box" style="display:block; border-left-color: var(--amber);">
+          <strong>🚨 SCAM RED FLAG:</strong> Real internships pay YOU—never pay a registration, training, or certificate fee for a job or student ambassador role.
+        </div>
+      </div>
+
+      <div class="card searchable">
+        <span class="badge">EXAM-DAY SURVIVAL CHECKLIST</span>
+        <h2>2. Board & Entrance Hall-Ticket Rules</h2>
+        <ul>
+          <li><strong>Documents:</strong> Printed Admit Card, original School ID card, and 2 identical passport photos matching your admit card.</li>
+          <li><strong>Stationery:</strong> Transparent pouch only, 2 blue ballpoint pens you've already written 2 pages with, and a transparent water bottle.</li>
+        </ul>
+      </div>
+
+      <div class="card searchable" style="text-align:center;">
+        <span class="badge green">HELP OTHER CLASS 10–12 STUDENTS</span>
+        <h2>3. Share LunaVault With Your Class Group</h2>
+        <p style="font-size:14px; color:var(--muted);">No ads, no signups—just free calculators, notes, PYQs, and career guides.</p>
+        <button class="btn green" onclick="shareVault()">📲 Copy / Share Link for Class WhatsApp Group</button>
+      </div>
+    </div>
+  </main>
+
+  <div style="text-align:center; padding:24px; font-size:13px; color:var(--muted); border-top:1px solid var(--border); margin-top:30px;">
+    <strong>LunaVault India</strong> — Built by a student for Class 10–12 students across India. Zero ads, zero data tracking.
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
+
