@@ -257,3 +257,37 @@ function logToolUse() {
       if (el && num) el.innerText = num;
     });
 }
+function toggleChat() {
+  var box = document.getElementById("chat-box");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+}
+
+async function sendChat() {
+  var input = document.getElementById("chat-input");
+  var mode = document.getElementById("chat-mode").value;
+  var msg = input.value.trim();
+  if (!msg) return;
+
+  var area = document.getElementById("chat-messages");
+  area.innerHTML += "<div style='background:#18181b; color:#fff; padding:8px 10px; border-radius:8px; margin-bottom:8px; text-align:right;'>" + msg + "</div>";
+  input.value = "";
+
+  var loadId = "load-" + Date.now();
+  area.innerHTML += "<div id='" + loadId + "' style='background:#f4f4f5; color:#71717a; padding:8px 10px; border-radius:8px; margin-bottom:8px;'>Thinking...</div>";
+  area.scrollTop = area.scrollHeight;
+
+  try {
+    var res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: msg, mode: mode })
+    });
+    var data = await res.json();
+    document.getElementById(loadId).style.color = "#18181b";
+    document.getElementById(loadId).innerText = data.reply;
+  } catch (e) {
+    document.getElementById(loadId).innerText = "Error reaching LunaBot—try again!";
+  }
+  area.scrollTop = area.scrollHeight;
+}
+
