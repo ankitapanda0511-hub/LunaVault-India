@@ -217,3 +217,15 @@ function shareVault() {
     alert("Share message copied! Paste it into your class WhatsApp group.");
   }
 }
+const TRACK_URL = "https://api." + "counterapi.dev/v1/lunavault-india-os/tools-used";
+
+fetch(TRACK_URL)
+  .then(r => r.json())
+  .then(d => { document.getElementById("usage-count").innerText = d.count || 1; })
+  .catch(() => { document.getElementById("usage-count").innerText = "10+"; });
+
+function logToolUse() {
+  fetch(TRACK_URL + "/up")
+    .then(r => r.json())
+    .then(d => { document.getElementById("usage-count").innerText = d.count; });
+}
