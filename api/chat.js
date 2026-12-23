@@ -2,7 +2,7 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
   const { history, mode } = req.body;
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
 
   if (!apiKey) {
     return res.status(500).json({ reply: "Server missing GEMINI_API_KEY in Vercel Settings." });
@@ -18,8 +18,7 @@ export default async function handler(req, res) {
 
   const systemInstruction = prompts[mode] || prompts.normal;
   const host = ["generativelanguage", "googleapis", "com"].join(".");
-  const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=" + apiKey;
-  const endpoint = "https://" + host + path;
+  const endpoint = "https://" + host + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + apiKey;
 
   const contents = (history || []).slice(-12).map(function(item) {
     return {
@@ -38,9 +37,12 @@ export default async function handler(req, res) {
       })
     });
     const data = await response.json();
-    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Could not generate a response—check your GEMINI_API_KEY in Vercel.";
+    if (data.error) {
+      return res.status(200).json({ reply: "API Error: " + data.error.message });
+    }
+    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "No text returned—try again!";
     res.status(200).json({ reply: reply });
   } catch (err) {
-    res.status(500).json({ reply: "Network hiccup—please try again in a second." });
+    res.status(500).json({ reply: "Network error: " + err.message });
   }
 }
