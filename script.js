@@ -257,9 +257,33 @@ function logToolUse() {
       if (el && num) el.innerText = num;
     });
 }
+var chatHistory = JSON.parse(localStorage.getItem("lunavault_chat_history") || "[]");
+
+function renderChatHistory() {
+  var area = document.getElementById("chat-messages");
+  if (!area) return;
+  area.innerHTML = "<div style='background:#f4f4f5; padding:8px 10px; border-radius:8px; margin-bottom:8px;'>Hey! Pick any mode above—ask a study doubt, get tea-style explanations, make notes, or just vent. Your chat saves automatically.</div>";
+  for (var i = 0; i < chatHistory.length; i++) {
+    var m = chatHistory[i];
+    if (m.role === "user") {
+      area.innerHTML += "<div style='background:#18181b; color:#fff; padding:8px 10px; border-radius:8px; margin-bottom:8px; text-align:right;'>" + m.text + "</div>";
+    } else {
+      area.innerHTML += "<div style='background:#f4f4f5; color:#18181b; padding:8px 10px; border-radius:8px; margin-bottom:8px;'>" + m.text + "</div>";
+    }
+  }
+  area.scrollTop = area.scrollHeight;
+}
+
+function clearChatHistory() {
+  chatHistory = [];
+  localStorage.removeItem("lunavault_chat_history");
+  renderChatHistory();
+}
+
 function toggleChat() {
   var box = document.getElementById("chat-box");
   box.style.display = box.style.display === "none" ? "block" : "none";
+  if (box.style.display === "block") renderChatHistory();
 }
 
 async function sendChat() {
@@ -268,10 +292,12 @@ async function sendChat() {
   var msg = input.value.trim();
   if (!msg) return;
 
-  var area = document.getElementById("chat-messages");
-  area.innerHTML += "<div style='background:#18181b; color:#fff; padding:8px 10px; border-radius:8px; margin-bottom:8px; text-align:right;'>" + msg + "</div>";
+  chatHistory.push({ role: "user", text: msg });
+  localStorage.setItem("lunavault_chat_history", JSON.stringify(chatHistory));
   input.value = "";
+  renderChatHistory();
 
+  var area = document.getElementById("chat-messages");
   var loadId = "load-" + Date.now();
   area.innerHTML += "<div id='" + loadId + "' style='background:#f4f4f5; color:#71717a; padding:8px 10px; border-radius:8px; margin-bottom:8px;'>Thinking...</div>";
   area.scrollTop = area.scrollHeight;
@@ -280,14 +306,13 @@ async function sendChat() {
     var res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: msg, mode: mode })
+      body: JSON.stringify({ history: chatHistory, mode: mode })
     });
     var data = await res.json();
-    document.getElementById(loadId).style.color = "#18181b";
-    document.getElementById(loadId).innerText = data.reply;
+    chatHistory.push({ role: "model", text: data.reply });
+    localStorage.setItem("lunavault_chat_history", JSON.stringify(chatHistory));
+    renderChatHistory();
   } catch (e) {
     document.getElementById(loadId).innerText = "Error reaching LunaBot—try again!";
   }
-  area.scrollTop = area.scrollHeight;
 }
-
