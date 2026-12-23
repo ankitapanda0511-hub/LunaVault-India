@@ -4,41 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LunaVault India — Class 10–12 Student Survival OS</title>
-  <style>
-    :root { --bg:#090d16; --surface:#131b2e; --surface-2:#1e293b; --border:#2d3b55; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --accent-btn:#0284c7; --green:#10b981; --purple:#a855f7; --amber:#f59e0b; }
+   <style>
+    :root { --bg:#fafafa; --surface:#ffffff; --surface-2:#f4f4f5; --border:#e4e4e7; --text:#18181b; --muted:#71717a; --accent:#18181b; --accent-btn:#18181b; --green:#15803d; --purple:#6d28d9; --amber:#b45309; }
     * { box-sizing: border-box; }
-    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.6; }
-    header { background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 80%); padding: 30px 16px 22px; text-align: center; border-bottom: 1px solid var(--border); }
-    header h1 { margin: 0; font-size: 28px; }
-    header p { margin: 8px auto 14px; color: var(--muted); max-width: 560px; font-size: 14px; }
+    body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.6; }
+    header { background: #ffffff; padding: 36px 16px 26px; text-align: center; border-bottom: 1px solid var(--border); }
+    header h1 { margin: 0; font-size: 30px; letter-spacing: -0.8px; color: #09090b; }
+    header p { margin: 8px auto 16px; color: var(--muted); max-width: 560px; font-size: 14.5px; }
     .search-wrap { max-width: 540px; margin: 0 auto; }
-    .search-wrap input { width: 100%; padding: 11px 15px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: white; font-size: 14px; }
-    .tab-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; background: #090d16; padding: 12px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
-    .tab-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 8px 13px; font-size: 13px; font-weight: 600; border-radius: 8px; cursor: pointer; }
-    .tab-btn.active { background: var(--accent-btn); color: white; border-color: var(--accent); }
-    main { max-width: 780px; margin: 24px auto; padding: 0 16px; }
-    .card { background: var(--surface); padding: 20px; margin-bottom: 18px; border-radius: 14px; border: 1px solid var(--border); }
-    .card h2 { margin-top: 0; font-size: 18px; }
-    .badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; background: rgba(56,189,248,0.15); color: var(--accent); }
-    .badge.green { background: rgba(16,185,129,0.15); color: var(--green); }
-    .badge.purple { background: rgba(168,85,247,0.15); color: var(--purple); }
-    .badge.amber { background: rgba(245,158,11,0.15); color: var(--amber); }
+    .search-wrap input { width: 100%; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border); background: #f4f4f5; color: #18181b; font-size: 14px; outline: none; }
+    .search-wrap input:focus { background: #ffffff; border-color: #18181b; }
+    .tab-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); padding: 12px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
+    .tab-btn { background: #ffffff; color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; font-size: 13px; font-weight: 600; border-radius: 8px; cursor: pointer; transition: 0.15s; }
+    .tab-btn:hover { color: #18181b; border-color: #a1a1aa; }
+    .tab-btn.active { background: #18181b; color: #ffffff; border-color: #18181b; }
+    main { max-width: 780px; margin: 26px auto; padding: 0 16px; }
+    .card { background: var(--surface); padding: 22px; margin-bottom: 18px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+    .card h2 { margin-top: 0; font-size: 18.5px; color: #09090b; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; background: #f4f4f5; color: #3f3f46; }
+    .badge.green { background: #dcfce7; color: #15803d; }
+    .badge.purple { background: #f3e8ff; color: #6d28d9; }
+    .badge.amber { background: #fef3c7; color: #b45309; }
     .grid-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 10px; margin: 12px 0; }
-    input, select, textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: white; font-size: 14px; font-family: inherit; }
-    button.btn { background: var(--accent-btn); color: white; border: none; padding: 10px 15px; font-size: 13.5px; font-weight: 600; border-radius: 8px; cursor: pointer; margin: 4px 4px 0 0; }
-    button.btn.sec { background: var(--surface-2); border: 1px solid var(--border); }
-    button.btn.green { background: #059669; }
-    .result-box { margin-top: 12px; padding: 12px; background: var(--bg); border-left: 4px solid var(--green); border-radius: 8px; font-size: 14px; display: none; }
-    .timer-display { font-size: 44px; font-weight: 800; margin: 8px 0; color: var(--accent); }
-    .cheat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
-    .cheat-title { font-weight: 700; color: var(--accent); margin-bottom: 6px; }
-    ul { padding-left: 18px; margin: 8px 0 0; color: #cbd5e1; font-size: 14px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fafafa; color: #18181b; font-size: 14px; font-family: inherit; }
+    input:focus, select:focus, textarea:focus { background: #ffffff; border-color: #18181b; outline: none; }
+    button.btn { background: #18181b; color: #ffffff; border: none; padding: 10px 15px; font-size: 13.5px; font-weight: 600; border-radius: 8px; cursor: pointer; margin: 4px 4px 0 0; }
+    button.btn:hover { opacity: 0.88; }
+    button.btn.sec { background: #f4f4f5; color: #18181b; border: 1px solid var(--border); }
+    button.btn.green { background: #15803d; color: #ffffff; }
+    .result-box { margin-top: 12px; padding: 12px 14px; background: #f4f4f5; border-left: 3px solid #18181b; border-radius: 8px; font-size: 14px; color: #18181b; display: none; }
+    .timer-display { font-size: 46px; font-weight: 800; margin: 8px 0; color: #09090b; letter-spacing: -1px; }
+    .cheat-box { background: #fafafa; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+    .cheat-title { font-weight: 700; color: #09090b; margin-bottom: 6px; }
+    ul { padding-left: 18px; margin: 8px 0 0; color: #3f3f46; font-size: 14px; }
     li { margin-bottom: 7px; }
-    a { color: var(--accent); font-weight: 600; }
-    .career-item { padding: 12px; background: var(--bg); border-radius: 10px; margin-top: 10px; border: 1px solid var(--border); }
-    .career-item h3 { margin: 0 0 4px; font-size: 15px; color: var(--accent); }
-    .career-item p { margin: 0; font-size: 13.5px; color: #cbd5e1; }
-    footer { text-align: center; padding: 24px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 30px; }
+    a { color: #0284c7; font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .career-item { padding: 13px; background: #fafafa; border-radius: 10px; margin-top: 10px; border: 1px solid var(--border); }
+    .career-item h3 { margin: 0 0 4px; font-size: 15px; color: #09090b; }
+    .career-item p { margin: 0; font-size: 13.5px; color: #52525b; }
   </style>
 </head>
 <body>
