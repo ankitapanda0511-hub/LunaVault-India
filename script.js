@@ -217,40 +217,29 @@ function shareVault() {
     alert("Share message copied! Paste it into your class WhatsApp group.");
   }
 }
-const TRACK_URL = "https://api." + "counterapi.dev/v1/lunavault-india-os/tools-used";
+const TRACK_URL = "https://counterapi.dev";
 
 fetch(TRACK_URL)
-  .then(r => r.json())
-  .then(d => { document.getElementById("usage-count").innerText = d.count || 1; })
-  .catch(() => { document.getElementById("usage-count").innerText = "10+"; });
-
-function logToolUse() {
-  fetch(TRACK_URL + "/up")
-    .then(r => r.json())
-    .then(d => { document.getElementById("usage-count").innerText = d.count; });
-}
-const TRACK_URL = "https://api." + "counterapi.dev/v1/lunavault-india-os/tools-used";
-
-fetch(TRACK_URL)
-  .then(r => r.json())
-  .then(d => {
-    const el = document.getElementById("usage-count");
+  .then(function(r) { return r.json(); })
+  .then(function(d) {
+    var el = document.getElementById("usage-count");
     if (el) el.innerText = d.count || 1;
   })
-  .catch(() => {
-    const el = document.getElementById("usage-count");
+  .catch(function() {
+    var el = document.getElementById("usage-count");
     if (el) el.innerText = "10+";
   });
 
 function logToolUse() {
   fetch(TRACK_URL + "/up")
-    .then(r => r.json())
-    .then(d => {
-      const el = document.getElementById("usage-count");
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      var el = document.getElementById("usage-count");
       if (el) el.innerText = d.count;
     });
 }
 
-document.querySelectorAll("button.btn:not(.sec), #note-class, #note-subject").forEach(el => {
-  el.addEventListener(el.tagName === "SELECT" ? "change" : "click", logToolUse);
-});
+var btns = document.querySelectorAll("button.btn, #note-class, #note-subject");
+for (var i = 0; i < btns.length; i++) {
+  btns[i].addEventListener(btns[i].tagName === "SELECT" ? "change" : "click", logToolUse);
+}
