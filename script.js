@@ -161,6 +161,9 @@ function loadSubjectNotes() {
   const cls = document.getElementById("note-class").value;
   const sub = document.getElementById("note-subject").value;
   const box = document.getElementById("notes-output");
+  const sqpLink = cls === "12" ? "https://cbseacademic.nic.in" : "https://cbseacademic.nic.in";
+  const qbLink = cls === "12" ? "https://cbseacademic.nic.in" : "https://cbseacademic.nic.in";
+
   const tips = {
     physics: cls === "12" ? "Electrostatics, Current Electricity, Optics & Modern Physics carry ~55% weightage." : "Light, Electricity & Magnetic Effects carry highest numerical weightage.",
     chemistry: cls === "12" ? "Named Reactions, Aldehydes/Ketones, Electrochemistry & Coordination Compounds are top-scoring." : "Chemical Reactions, Carbon Compounds & Metals/Non-Metals—practice balancing equations.",
@@ -170,7 +173,13 @@ function loadSubjectNotes() {
     humanities: "Use NCERT timeline boxes, map work (5 guaranteed marks), and bullet-point headings.",
     english: "Memorize exact Notice/Letter/Article formats and quote chapter themes directly."
   };
-  box.innerText = "Class " + cls + " - " + sub.toUpperCase() + " Resource Pack:\n- Official CBSE Question Banks: cbseacademic.nic.in\n- Free NCERT Textbooks & Exemplars: epathshala.nic.in | diksha.gov.in\n- NTA JEE/NEET/CUET Past Papers: nta.ac.in\n- 80/20 Exam Tip: " + tips[sub];
+
+  box.innerHTML = "<strong>Class " + cls + " - " + sub.toUpperCase() + " Official Vault:</strong><br>" +
+    "• <strong>Free CBSE Sample Papers (SQPs) & Marking Scheme:</strong> <a href='" + sqpLink + "' target='_blank'>Download Class " + cls + " SQPs</a><br>" +
+    "• <strong>Official CBSE Competency Question Bank:</strong> <a href='" + qbLink + "' target='_blank'>Open Class " + cls + " Question Bank</a><br>" +
+    "• <strong>Free NCERT Textbooks & Exemplars:</strong> <a href='https://epathshala.nic.in' target='_blank'>NCERT ePathshala</a> | <a href='https://diksha.gov.in' target='_blank'>DIKSHA Quizzes</a><br>" +
+    "• <strong>NTA JEE/NEET/CUET Past Papers:</strong> <a href='https://nta.ac.in' target='_blank'>NTA Official PYQ Archive</a><br>" +
+    "• <strong>80/20 Exam Tip:</strong> " + tips[sub];
 }
 
 function filterCareers() {
