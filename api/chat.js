@@ -18,7 +18,7 @@ export default async function handler(req, res) {
 
   const systemInstruction = prompts[mode] || prompts.normal;
   const host = ["generativelanguage", "googleapis", "com"].join(".");
-  const endpoint = "https://" + host + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + apiKey;
+    const endpoint = "https://" + host + "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + apiKey;
 
   const contents = (history || []).slice(-12).map(function(item) {
     return {
